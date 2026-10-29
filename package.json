@@ -1,0 +1,17 @@
+{
+	"name": "counting-down-to",
+	"version": "0.1.0",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=src/countdown --output-path=build/countdown",
+		"start": "wp-scripts start --webpack-src-dir=src/countdown --output-path=build/countdown",
+		"format": "wp-scripts format",
+		"lint:js": "wp-scripts lint-js",
+		"lint:css": "wp-scripts lint-style",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.14.0"
+	}
+}
