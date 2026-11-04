@@ -543,7 +543,7 @@ function CountdownEdit( { attributes, setAttributes } ) {
 		} );
 		try {
 			const data = await apiFetch( {
-				path: '/countingdownto/v1/countdowns',
+				path: '/countingdownto/v1/countdowns?refresh=1',
 			} );
 			setPickerState( {
 				status: data.status,
@@ -756,6 +756,9 @@ function CountdownEdit( { attributes, setAttributes } ) {
 							} }
 						>
 							{ __( 'Create a countdown', 'countingdownto' ) }
+						</Button>{ ' ' }
+						<Button variant="secondary" onClick={ refreshPicker }>
+							{ __( 'Refresh list', 'countingdownto' ) }
 						</Button>
 					</p>
 				</div>
@@ -1001,7 +1004,7 @@ function CountdownEdit( { attributes, setAttributes } ) {
 							) }/edit` }
 						>
 							{ __(
-								'Edit on countingdownto.com ↗',
+								'Edit on countingdownto.com',
 								'countingdownto'
 							) }
 						</ExternalLink>
@@ -1085,17 +1088,14 @@ function CountdownEdit( { attributes, setAttributes } ) {
 								'Free countdowns include a small badge. Pro removes it',
 								'countingdownto'
 							) }{ ' ' }
-							( { proPrice } ).{ ' ' }
+							({ proPrice }).{ ' ' }
 							<ExternalLink
 								href={ `${ baseUrl.replace(
 									/\/$/,
 									''
 								) }/pricing?src=wp` }
 							>
-								{ __(
-									'View Pro pricing ↗',
-									'countingdownto'
-								) }
+								{ __( 'View Pro pricing', 'countingdownto' ) }
 							</ExternalLink>
 						</Notice>
 					</PanelBody>
@@ -1138,7 +1138,7 @@ function CountdownEdit( { attributes, setAttributes } ) {
 							'Yours free forever, with a small badge — Pro removes it',
 							'countingdownto'
 						) }{ ' ' }
-						( { proPrice } ).
+						({ proPrice }).
 					</p>
 					<p>
 						<Button
@@ -1158,14 +1158,14 @@ function CountdownEdit( { attributes, setAttributes } ) {
 								''
 							) }/pricing?src=wp` }
 						>
-							{ __( 'View Pro pricing ↗', 'countingdownto' ) }
+							{ __( 'View Pro pricing', 'countingdownto' ) }
 						</ExternalLink>
 					</p>
 					{ claimUrl && (
 						<p className="description">
 							<ExternalLink href={ claimUrl }>
 								{ __(
-									'Create a free account to edit this countdown from anywhere ↗',
+									'Create a free account to edit this countdown from anywhere',
 									'countingdownto'
 								) }
 							</ExternalLink>

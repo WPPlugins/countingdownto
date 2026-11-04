@@ -219,6 +219,8 @@ function countingdownto_rest_poll_pending( WP_REST_Request $request ): WP_REST_R
 			if ( ! empty( $payload['claim_token'] ) && is_string( $payload['claim_token'] ) ) {
 				$result['claim_token'] = $payload['claim_token'];
 			}
+
+			delete_transient( 'countingdownto_countdowns_cache' );
 		}
 
 		return rest_ensure_response( $result );

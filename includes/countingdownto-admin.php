@@ -138,7 +138,7 @@ function countingdownto_render_settings_page() {
 				printf(
 					/* translators: %s: connected date */
 					esc_html__( 'Connected to countingdownto.com on %s.', 'countingdownto' ),
-					esc_html( date_i18n( get_option( 'date_format' ), (int) $connection['connected_at'] ) )
+					esc_html( wp_date( get_option( 'date_format' ), (int) $connection['connected_at'] ) )
 				);
 				?>
 			</p>

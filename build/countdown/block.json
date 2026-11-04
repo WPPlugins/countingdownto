@@ -2,14 +2,16 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "countingdownto/countdown",
-  "title": "Countdown",
+  "title": "CountingDownTo Countdown",
   "category": "embed",
-  "icon": "clock",
   "description": "Embed a CountingDownTo countdown.",
   "keywords": [
     "countdown",
     "timer",
-    "event"
+    "clock",
+    "event",
+    "sale",
+    "evergreen"
   ],
   "textdomain": "countingdownto",
   "attributes": {

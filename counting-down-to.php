@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       CountingDownTo
  * Description:       Embeds CountingDownTo countdowns via a block/shortcode.
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  */
 define( 'COUNTINGDOWNTO_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
-define( 'COUNTINGDOWNTO_VERSION', '0.2.0' );
+define( 'COUNTINGDOWNTO_VERSION', '0.2.1' );
 
 require_once __DIR__ . '/includes/countingdownto-base-url.php';
 require_once __DIR__ . '/includes/countingdownto-slug.php';
