@@ -4,7 +4,7 @@ Tags: countdown, timer, embed, block, oembed
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,9 @@ CountingDownTo privacy policy: https://countingdownto.com/privacy-policy
 
 == Changelog ==
 
+= 0.2.2 =
+* Share links in the new form (https://countingdownto.com/?c=..., or with a language such as /es/?c=...) now work when pasted into the block, the shortcode or a post.
+
 = 0.2.1 =
 * Countdowns you create from the block now appear straight away in "Choose from your account" and on the settings page. The picker's empty list has a Refresh button.
 * The block shows the CountingDownTo logo and is named "CountingDownTo Countdown" in the inserter, so it is easy to tell apart from other countdown blocks.
@@ -119,6 +122,9 @@ CountingDownTo privacy policy: https://countingdownto.com/privacy-policy
 * Initial release: block, shortcode, and embed rendering.
 
 == Upgrade Notice ==
+
+= 0.2.2 =
+Accepts the new countingdownto.com share links.
 
 = 0.2.1 =
 Fixes new countdowns missing from your account list, and gives the block a recognisable icon and name.

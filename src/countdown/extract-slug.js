@@ -45,6 +45,27 @@ export function extractSlugFromPath( path ) {
 }
 
 /**
+ * Homepage share link: `/?c=<slug>` or `/<locale>/?c=<slug>`. All-digit values
+ * are legacy widget ids, which the plugin does not embed.
+ *
+ * @param {string} path
+ * @param {string} search
+ * @return {string|null} The slug, or null when the URL is not a share link.
+ */
+export function extractSlugFromShareQuery( path, search ) {
+	if ( ! /^(\/[^/]+)?\/?$/.test( path ) ) {
+		return null;
+	}
+
+	// PHP's parse_str keeps the last value of a repeated parameter.
+	const slug = new URLSearchParams( search ).getAll( 'c' ).pop();
+	if ( ! slug || ! isValidSlug( slug ) || /^[0-9]+$/.test( slug ) ) {
+		return null;
+	}
+	return slug;
+}
+
+/**
  * @param {string} slug
  * @return {boolean} Whether the slug matches the strict allowlist.
  */
@@ -112,7 +133,9 @@ export function extractSlug( url, baseUrl ) {
 		return null;
 	}
 
-	const slug = extractSlugFromPath( parsed.pathname );
+	const slug =
+		extractSlugFromPath( parsed.pathname ) ??
+		extractSlugFromShareQuery( parsed.pathname, parsed.search );
 	if ( ! slug || ! isValidSlug( slug ) ) {
 		return null;
 	}

@@ -44,6 +44,29 @@ function countingdownto_extract_slug_from_path( string $path ): ?string {
 }
 
 /**
+ * Extract a slug from a homepage share link: `/?c=<slug>` or `/<locale>/?c=<slug>`.
+ *
+ * All-digit values are legacy widget ids, which the plugin does not embed.
+ *
+ * @param string $path  URL path component.
+ * @param string $query URL query component.
+ * @return string|null
+ */
+function countingdownto_extract_slug_from_share_query( string $path, string $query ): ?string {
+	if ( ! preg_match( '#^(/[^/]+)?/?$#', $path ) ) {
+		return null;
+	}
+
+	parse_str( $query, $params );
+	$slug = $params['c'] ?? null;
+	if ( ! is_string( $slug ) || ! countingdownto_valid_slug( $slug ) || preg_match( '/^[0-9]+$/', $slug ) ) {
+		return null;
+	}
+
+	return $slug;
+}
+
+/**
  * Production hosts always accepted for countdown URLs.
  *
  * @return string[]
@@ -124,6 +147,10 @@ function countingdownto_extract_slug_from_url_parts( array $parts, array $allowe
 
 	$path = isset( $parts['path'] ) ? (string) $parts['path'] : '';
 	$slug = countingdownto_extract_slug_from_path( $path );
+	if ( null === $slug ) {
+		$query = isset( $parts['query'] ) ? (string) $parts['query'] : '';
+		$slug  = countingdownto_extract_slug_from_share_query( $path, $query );
+	}
 	if ( null === $slug || ! countingdownto_valid_slug( $slug ) ) {
 		return null;
 	}

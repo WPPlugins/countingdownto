@@ -161,6 +161,33 @@ function countingdownto_shortcode( $atts ): string {
 }
 
 /**
+ * URL patterns that WordPress sends to the CountingDownTo oEmbed endpoint.
+ *
+ * @param string $base_url Value of countingdownto_base_url().
+ * @return string[]
+ */
+function countingdownto_oembed_patterns( string $base_url ): array {
+	$hosts = array( '(www\.)?countingdownto\.com' );
+
+	$base_parts = wp_parse_url( $base_url );
+	$base_host  = is_array( $base_parts ) && isset( $base_parts['host'] ) ? (string) $base_parts['host'] : '';
+	if ( '' !== $base_host && ! in_array( strtolower( $base_host ), array( 'countingdownto.com', 'www.countingdownto.com' ), true ) ) {
+		$base_port = isset( $base_parts['port'] ) ? ':' . (int) $base_parts['port'] : '';
+		$hosts[]   = '(www\.)?' . preg_quote( $base_host, '#' ) . $base_port;
+	}
+
+	$patterns = array();
+	foreach ( $hosts as $host ) {
+		$patterns[] = '#^https?://' . $host . '/(w4/display|w4|countdown-pages)/.+#i';
+		// `/?c=<slug>` or `/<locale>/?c=<slug>`. The last `c` must be the slug, as in the
+		// parsers; an all-digit `c` is a legacy widget id.
+		$patterns[] = '#^https?://' . $host . '(/[^/?\#]+)?/?\?([^\#]*&)?c=(?![0-9]+([&\#]|$))[A-Za-z0-9_-]+(?=[&\#]|$)(?![^\#]*&c=)#i';
+	}
+
+	return $patterns;
+}
+
+/**
  * Register oEmbed provider for bare countdown URLs.
  */
 function countingdownto_register_oembed_provider() {
@@ -168,18 +195,7 @@ function countingdownto_register_oembed_provider() {
 	// host too (when it differs from production) lets local verification work.
 	$provider_url = trailingslashit( countingdownto_base_url() ) . 'oembed';
 
-	$patterns = array(
-		'#https?://(www\.)?countingdownto\.com/(w4/display|w4|countdown-pages)/.+#i',
-	);
-
-	$base_parts = wp_parse_url( countingdownto_base_url() );
-	$base_host  = is_array( $base_parts ) && isset( $base_parts['host'] ) ? (string) $base_parts['host'] : '';
-	if ( '' !== $base_host && ! in_array( strtolower( $base_host ), array( 'countingdownto.com', 'www.countingdownto.com' ), true ) ) {
-		$escaped_host = preg_quote( $base_host, '#' );
-		$patterns[]   = '#https?://(www\.)?' . $escaped_host . '/(w4/display|w4|countdown-pages)/.+#i';
-	}
-
-	foreach ( $patterns as $pattern ) {
+	foreach ( countingdownto_oembed_patterns( countingdownto_base_url() ) as $pattern ) {
 		wp_oembed_add_provider( $pattern, $provider_url, true );
 	}
 }
