@@ -141,6 +141,7 @@ function countingdownto_shortcode( $atts ): string {
 			'height'       => '',
 			'aspect_ratio' => '',
 			'label'        => '',
+			'align'        => '',
 		),
 		$atts,
 		'countingdownto'
@@ -157,7 +158,24 @@ function countingdownto_shortcode( $atts ): string {
 		$render_atts['height'] = (int) $atts['height'];
 	}
 
-	return wp_kses( countingdownto_render_countdown( $render_atts ), countingdownto_allowed_iframe_html() );
+	$iframe = countingdownto_render_countdown( $render_atts );
+	if ( '' === $iframe ) {
+		return '';
+	}
+
+	// A bare iframe is inline, so the theme's auto margins cannot centre it. A display:block
+	// span with the block's classes lays out like the block and, unlike a div, stays valid
+	// when the shortcode sits inside a paragraph.
+	$class = 'wp-block-countingdownto-countdown';
+	if ( in_array( $atts['align'], array( 'wide', 'full' ), true ) ) {
+		$class .= ' align' . $atts['align'];
+	}
+
+	// The wrapper stays outside wp_kses: on WordPress 6.8 and earlier, safecss_filter_attr()
+	// strips display, which would leave the span inline.
+	return '<span class="' . esc_attr( $class ) . '" style="display:block">'
+		. wp_kses( $iframe, countingdownto_allowed_iframe_html() )
+		. '</span>';
 }
 
 /**

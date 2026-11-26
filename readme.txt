@@ -4,7 +4,7 @@ Tags: countdown, timer, embed, block, oembed
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,7 +44,7 @@ The block editor script in `build/` is compiled. Its human-readable source is in
 3. (Optional) Open Settings > CountingDownTo and click **Connect your account**.
 4. In the block editor, insert the **Countdown** block, or use `[countingdownto slug="your-slug"]` in classic content.
 
-Shortcode attributes: `slug` or `url` (a countingdownto.com countdown link), plus optional `height` (pixels), `aspect_ratio` (for example `16/7`) and `label` (the iframe title read by screen readers).
+Shortcode attributes: `slug` or `url` (a countingdownto.com countdown link), plus optional `height` (pixels), `aspect_ratio` (for example `16/7`), `label` (the iframe title read by screen readers) and `align` (`wide` or `full`, as with the block).
 
 == Frequently Asked Questions ==
 
@@ -105,6 +105,9 @@ CountingDownTo privacy policy: https://countingdownto.com/privacy-policy
 
 == Changelog ==
 
+= 0.2.3 =
+* A countdown added with the shortcode now lines up with your content column like other blocks, instead of sitting against the left edge of the page. The shortcode also accepts align="wide" and align="full".
+
 = 0.2.2 =
 * Share links in the new form (https://countingdownto.com/?c=..., or with a language such as /es/?c=...) now work when pasted into the block, the shortcode or a post.
 
@@ -122,6 +125,9 @@ CountingDownTo privacy policy: https://countingdownto.com/privacy-policy
 * Initial release: block, shortcode, and embed rendering.
 
 == Upgrade Notice ==
+
+= 0.2.3 =
+Shortcode countdowns line up with your content column.
 
 = 0.2.2 =
 Accepts the new countingdownto.com share links.
